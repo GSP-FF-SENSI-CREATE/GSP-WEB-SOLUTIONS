@@ -18,24 +18,46 @@
 <section id="portfolio"><div class="heading"><h2>Design <span class="neon">Concepts</span></h2><p>Sample concepts, not claimed client projects.</p></div><div class="grid"><div class="card"><div class="emoji">🏫</div><h3>School Website Concept</h3><p>Sample school information layout.</p></div><div class="card"><div class="emoji">🏢</div><h3>Business Website Concept</h3><p>Sample local business homepage.</p></div><div class="card"><div class="emoji">🛒</div><h3>Online Store Concept</h3><p>Sample product showcase layout.</p></div></div></section>
 <section id="pricing"><div class="heading"><h2>Simple <span class="neon">Packages</span></h2><p>Starting estimates; final quote depends on project requirements.</p></div><div class="grid"><div class="card"><h3>Starter</h3><div class="price">₹999+</div><p>Landing page · Responsive layout · Basic sections</p><a class="btn" href="#contact">Enquire</a></div><div class="card"><h3>Business</h3><div class="price">₹2,499+</div><p>Multi-section website · Contact section · Custom styling</p><a class="btn" href="#contact">Enquire</a></div><div class="card"><h3>Premium</h3><div class="price">₹4,999+</div><p>Multiple pages · Custom design · Advanced effects</p><a class="btn" href="#contact">Enquire</a></div></div></section>
 <section id="contact"><div class="heading"><h2>Let's Build <span class="neon">Together</span></h2><p>Tell us about your website idea.</p></div><div class="contact">
-<form action="https://formsubmit.co/ffmax770594@gmail.com" method="POST" onsubmit="document.getElementById('enquirySubmit').textContent='Submitting...';document.getElementById('enquirySubmit').disabled=true">
-<input type="hidden" name="_subject" value="New Website Enquiry - GSP WEB SOLUTIONS">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="_honey" style="display:none">
-<input name="name" placeholder="Your Name" required>
-<input name="email" type="email" placeholder="Your Email" required>
-<label for="websiteType">Which type of website do you need?</label>
-<select id="websiteType" name="Website Type" required style="width:100%;padding:14px;margin:7px 0;border-radius:9px;border:1px solid #35476f;background:#070d20;color:white">
-<option value="" selected disabled>-- Select website type --</option>
-<option>School / College Website</option><option>Business / Company Website</option><option>Shop / E-Commerce Website</option><option>Portfolio / Personal Website</option><option>Landing Page</option><option>Blog / News Website</option><option>Coaching / Education Website</option><option>Other / Custom Website</option>
-</select>
-<label for="budget">Approximate budget (optional)</label>
-<select id="budget" name="Approximate Budget" style="width:100%;padding:14px;margin:7px 0;border-radius:9px;border:1px solid #35476f;background:#070d20;color:white">
-<option value="">-- Select budget --</option><option>Below ₹1,000</option><option>₹1,000–₹2,500</option><option>₹2,500–₹5,000</option><option>₹5,000+</option><option>Not sure yet</option>
-</select>
-<textarea name="Project Details" placeholder="Tell us what you need..." required></textarea>
-<button class="btn" id="enquirySubmit" type="submit">📩 Send Enquiry</button>
-</form><p style="font-size:12px">Your enquiry will be submitted online. The first time, FormSubmit may send a verification email to the website owner's inbox.</p>
+
+<form id="enquiryForm" onsubmit="sendEnquiry(event)">
+  <input type="text" name="name" placeholder="Your Name" required>
+
+  <input type="email" name="email" placeholder="Your Email" required>
+
+  <input type="hidden" name="time" id="enquiryTime">
+
+  <label>Which type of website do you need?</label>
+  <select name="website_type" required>
+    <option value="" selected disabled>-- Select website type --</option>
+    <option>School / College Website</option>
+    <option>Business / Company Website</option>
+    <option>Shop / E-Commerce Website</option>
+    <option>Portfolio / Personal Website</option>
+    <option>Landing Page</option>
+    <option>Blog / News Website</option>
+    <option>Coaching / Education Website</option>
+    <option>Other / Custom Website</option>
+  </select>
+
+  <label>Approximate budget (optional)</label>
+  <select name="budget">
+    <option value="">-- Select budget --</option>
+    <option>Below ₹1,000</option>
+    <option>₹1,000–₹2,500</option>
+    <option>₹2,500–₹5,000</option>
+    <option>₹5,000+</option>
+    <option>Not sure yet</option>
+  </select>
+
+  <textarea name="message" placeholder="Tell us what you need..." required></textarea>
+
+  <button class="btn" id="enquirySubmit" type="submit">
+    📩 Send Enquiry
+  </button>
+
+  <p id="enquiryStatus"></p>
+</form>
+  <p style="font-size:12px">Your enquiry will be submitted online. The first time, FormSubmit may send a verification email to the website owner's inbox.</p>
 <p>Email: <a href="mailto:ffmax770594@gmail.com">ffmax770594@gmail.com</a></p></div></section>
 </main><footer><b>GSP WEB SOLUTIONS</b><br>WE BUILD YOUR DIGITAL FUTURE.<br>© 2026 GSP WEB SOLUTIONS</footer><div id="toast" role="status"></div>
 <script>
