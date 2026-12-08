@@ -60,10 +60,46 @@
   <p style="font-size:12px">Your enquiry will be submitted online. The first time, FormSubmit may send a verification email to the website owner's inbox.</p>
 <p>Email: <a href="mailto:ffmax770594@gmail.com">ffmax770594@gmail.com</a></p></div></section>
 </main><footer><b>GSP WEB SOLUTIONS</b><br>WE BUILD YOUR DIGITAL FUTURE.<br>© 2026 GSP WEB SOLUTIONS</footer><div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
-function sendMessage(e){e.preventDefault();let n=document.getElementById('name').value,em=document.getElementById('email').value,b=document.getElementById('business').value,m=document.getElementById('message').value;let s=encodeURIComponent('New Website Enquiry - GSP WEB SOLUTIONS'),body=encodeURIComponent('Name: '+n+'\nEmail: '+em+'\nBusiness: '+b+'\n\nProject Details:\n'+m);showToast('Opening your email app...');location.href='mailto:ffmax770594@gmail.com?subject='+s+'&body='+body}
+emailjs.init({
+  publicKey: "AYCu33MSNKFT8Ka_F"
+});
+
+async function sendEnquiry(event) {
+  event.preventDefault();
+
+  const form = document.getElementById("enquiryForm");
+  const button = document.getElementById("enquirySubmit");
+  const status = document.getElementById("enquiryStatus");
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  status.textContent = "";
+
+  document.getElementById("enquiryTime").value =
+    new Date().toLocaleString("en-IN");
+
+  try {
+    await emailjs.sendForm(
+      "service_dhlbv0r",
+      "template_wyrxip4",
+      form
+    );
+
+    status.textContent = "✅ Enquiry sent successfully!";
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    status.textContent = "❌ Failed to send. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "📩 Send Enquiry";
+  }
+}
 </script>
+  
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence}from'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
